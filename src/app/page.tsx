@@ -1,184 +1,237 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ChevronRight, Sparkles, Code2, Zap, Palette } from 'lucide-react';
+import { ArrowRight, CheckCircle, DollarSign, TrendingUp, Zap } from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
 
-export default function LandingPageGuide() {
-  const [activeTab, setActiveTab] = useState(0);
-
-  const sections = [
-    {
-      title: "Project Setup",
-      steps: [
-        "npx create-next-app@latest my-landing --typescript --tailwind",
-        "cd my-landing",
-        "npm install lucide-react (for icons)",
-        "Set up folder structure: app/, components/, public/"
-      ]
-    },
-    {
-      title: "Key Components",
-      steps: [
-        "Hero Section - Large headline, CTA buttons, background gradients",
-        "Features Grid - Icon + description cards in responsive grid",
-        "Pricing/Plans - Comparison cards with features",
-        "Testimonials - Rotating sponsor/client section",
-        "CTA Section - Final call-to-action with social links"
-      ]
-    },
-    {
-      title: "Design Elements",
-      steps: [
-        "Gradient backgrounds - Use Tailwind's gradient utilities",
-        "Animated elements - Framer Motion for smooth transitions",
-        "Dark mode - next-themes package for theme switching",
-        "Responsive design - Mobile-first Tailwind classes",
-        "Typography - Font optimization with next/font"
-      ]
-    }
-  ];
-
+export default function Page() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-lg border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-xl font-bold bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Next.js Landing
-          </h1>
-          <button className="rounded-md bg-slate-800 py-2 px-4 border border-transparent text-center text-sm text-white transition-all shadow-md hover:shadow-lg focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ml-2" type="button">
-            Get Started
+      <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-md border-b border-gray-200 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-xl text-gray-900">Split Am</span>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-8">
+            <Link href="#features" className="text-gray-600 hover:text-emerald-600 transition-colors">
+              Features
+            </Link>
+            <Link href="#pricing" className="text-gray-600 hover:text-emerald-600 transition-colors">
+              Pricing
+            </Link>
+            <Link href="#contact" className="text-gray-600 hover:text-emerald-600 transition-colors">
+              Contact
+            </Link>
+          </div>
+
+          <button className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+            Download Now
           </button>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-linear-to-b from-blue-600/10 via-transparent to-transparent" />
-        
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h2 className="text-6xl md:text-7xl font-bold mb-6 leading-tight">
-            Build Amazing
-            <span className="block bg-linear-to-r from-blue-400 via-purple-400 to-yellow-400 bg-clip-text text-transparent">
-              Landing Pages
-            </span>
-          </h2>
-          
-          <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto">
-            Create stunning, fast, and modern landing pages with Next.js, Tailwind CSS, and React components. Perfect for startups, SaaS products, and portfolios.
-          </p>
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+              Effortlessly split bills, not friendships.
+            </h1>
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              Split Am makes shared expenses simple, transparent, and instantly trackable. Focus on the fun, we handle the math.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 mb-8">
+              <button className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors">
+                Get Started Free
+                <ArrowRight size={20} />
+              </button>
+              <button className="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-3 rounded-lg font-semibold transition-colors">
+                Learn More
+              </button>
+            </div>
 
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button className="px-8 py-4 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold flex items-center gap-2 transition transform hover:scale-105">
-              Get Started <ChevronRight size={20} />
-            </button>
-            <button className="px-8 py-4 border-2 border-slate-600 hover:border-slate-400 rounded-lg font-semibold transition">
-              View Demo
-            </button>
+            <p className="text-sm text-gray-500">✓ No credit card required · ✓ Free forever plan · ✓ Join the waitlist </p>
           </div>
+
+              <div className="bg-linear-to-br from-emerald-50 to-teal-50 rounded-2xl h-96 flex items-center justify-center border border-emerald-200">
+                <Image
+                  src="/app.png"
+                  alt="Smartphone Mockup"
+                  width={300}
+                  height={600}
+                  className="object-contain"
+                />
+              </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <h3 className="text-4xl font-bold text-center mb-4">Why Choose This Stack?</h3>
-        <p className="text-slate-400 text-center mb-16 text-lg">Everything you need for a modern landing page</p>
+      <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Powerful features for seamless splitting
+            </h2>
+            <p className="text-xl text-gray-600">Everything you need to manage shared expenses</p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            { icon: Zap, title: "Lightning Fast", desc: "Optimized performance with Next.js and static generation" },
-            { icon: Palette, title: "Beautiful Design", desc: "Tailwind CSS for rapid, responsive styling" },
-            { icon: Code2, title: "Easy to Build", desc: "Reusable React components for quick development" },
-            { icon: Sparkles, title: "Modern Features", desc: "Built-in animations and dark mode support" },
-            { icon: ChevronRight, title: "SEO Friendly", desc: "Server-side rendering for better search rankings" },
-            { icon: Code2, title: "Developer Friendly", desc: "TypeScript support and hot reload development" }
-          ].map((item, i) => (
-            <div key={i} className="p-6 bg-slate-900 rounded-lg border border-slate-800 hover:border-slate-600 transition">
-              <item.icon className="w-12 h-12 text-blue-400 mb-4" />
-              <h4 className="text-xl font-semibold mb-2">{item.title}</h4>
-              <p className="text-slate-400">{item.desc}</p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Feature 1 */}
+            <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all">
+              <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-6">
+                <Zap className="text-emerald-600" size={24} />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Instant Splitting</h3>
+              <p className="text-gray-600">
+                Split expenses instantly among your group. Automatically calculate who owes what with just a few taps.
+              </p>
             </div>
-          ))}
+
+            {/* Feature 2 */}
+            <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all">
+              <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-6">
+                <TrendingUp className="text-emerald-600" size={24} />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Track Balances</h3>
+              <p className="text-gray-600">
+                Real-time tracking of who paid what and who owes whom. Crystal clear visibility into all transactions.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all">
+              <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-6">
+                <DollarSign className="text-emerald-600" size={24} />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Secure Payments</h3>
+              <p className="text-gray-600">
+                Fast and secure payment settlements. Settle up with confidence using encrypted transactions.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Implementation Guide */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <h3 className="text-4xl font-bold text-center mb-12">How to Build It</h3>
+      {/* How It Works Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              How it works
+            </h2>
+            <p className="text-xl text-gray-600">Get started in three simple steps</p>
+          </div>
 
-        <div className="flex flex-wrap gap-2 justify-center mb-8">
-          {sections.map((section, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveTab(i)}
-              className={`px-6 py-3 rounded-lg font-semibold transition ${
-                activeTab === i
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              {section.title}
-            </button>
-          ))}
-        </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                1
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Create a Group</h3>
+              <p className="text-gray-600">
+                Start by creating a group with your friends or family members. Invite them via email or link.
+              </p>
+            </div>
 
-        <div className="bg-slate-900 p-8 rounded-lg border border-slate-800">
-          <h4 className="text-2xl font-bold mb-6">{sections[activeTab].title}</h4>
-          <ul className="space-y-4">
-            {sections[activeTab].steps.map((step, i) => (
-              <li key={i} className="flex gap-4">
-                <span className="text-blue-400 font-bold shrink-0">{i + 1}</span>
-                <span className="text-slate-300">{step}</span>
-              </li>
-            ))}
-          </ul>
+            {/* Step 2 */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                2
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Add Expenses</h3>
+              <p className="text-gray-600">
+                Log every shared expense. Our app automatically splits the cost and tracks who owes what.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
+                3
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Settle Up</h3>
+              <p className="text-gray-600">
+                View the summary and settle up. Make payments directly through our secure payment gateway.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Code Example */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <h3 className="text-4xl font-bold mb-8">Quick Example</h3>
-        <div className="bg-slate-900 rounded-lg p-6 border border-slate-800 overflow-x-auto">
-          <pre className="text-sm text-slate-300">
-{`// app/page.tsx
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-slate-950">
-      {/* Hero Section */}
-      <section className="py-20 px-6 text-center">
-        <h1 className="text-6xl font-bold mb-6">
-          <span className="bg-linear-to-r from-blue-400 
-            to-purple-500 bg-clip-text text-transparent">
-            Your Amazing Product
-          </span>
-        </h1>
-        <button className="px-8 py-4 bg-blue-600 
-          hover:bg-blue-700 rounded-lg font-bold">
-          Get Started
-        </button>
-      </section>
-    </main>
-  )
-}`}
-          </pre>
+      {/* Testimonials Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-emerald-50">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="mb-6">
+            <p className="text-emerald-600 font-semibold uppercase tracking-wide">Testimonial</p>
+          </div>
+          <blockquote className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+            &quot;Split Am has completely changed how my friend group handles shared expenses. No more confusion, no more awkward conversations. It&apos;s simple, transparent, and honestly pretty fun to use!&quot;
+          </blockquote>
+          <div>
+            <p className="font-semibold text-gray-900">Sarah Chen</p>
+            <p className="text-gray-600">Split Am User, San Francisco</p>
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 bg-linear-to-r from-blue-600 to-red-800 text-center">
-        <h3 className="text-4xl font-bold mb-4">Ready to Build?</h3>
-        <p className="text-lg mb-8 opacity-90">Start creating your landing page today</p>
-        <button className="px-8 py-4 bg-white text-blue-600 hover:bg-slate-100 rounded-lg font-bold transition transform hover:scale-105 disabled:opacity-50 disabled:pointer-events-none">
-          Create Your Landing Page
-        </button>
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto bg-linear-to-r from-emerald-600 to-teal-600 rounded-2xl p-12 text-center">
+          <h2 className="text-4xl font-bold text-white mb-4">Ready to simplify expense sharing?</h2>
+          <p className="text-xl text-emerald-50 mb-8">
+            Join thousands of users who&apos;ve ditched the spreadsheets
+          </p>
+          <button className="bg-white hover:bg-gray-50 text-emerald-600 px-8 py-3 rounded-lg font-semibold transition-colors">
+            Get Started Free
+          </button>
+        </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-950 border-t border-slate-800 py-12 px-6">
-        <div className="max-w-7xl mx-auto text-center text-slate-400">
-          <p>Build something amazing with Next.js</p>
-          <p className="mt-2 text-sm">© 2024 Your Company. All rights reserved.</p>
+      <footer className="bg-gray-900 text-gray-400 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">SA</span>
+                </div>
+                <span className="font-bold text-white">Split Am</span>
+              </div>
+              <p className="text-sm">Making shared expenses simple.</p>
+            </div>
+            <div>
+              <p className="font-semibold text-white mb-4">Product</p>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-emerald-400 transition">Features</a></li>
+                <li><a href="#" className="hover:text-emerald-400 transition">Pricing</a></li>
+                <li><a href="#" className="hover:text-emerald-400 transition">Security</a></li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-semibold text-white mb-4">Company</p>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-emerald-400 transition">About</a></li>
+                <li><a href="#" className="hover:text-emerald-400 transition">Blog</a></li>
+                <li><a href="#" className="hover:text-emerald-400 transition">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-semibold text-white mb-4">Legal</p>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-emerald-400 transition">Privacy</a></li>
+                <li><a href="#" className="hover:text-emerald-400 transition">Terms</a></li>
+                <li><a href="#" className="hover:text-emerald-400 transition">Cookies</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8 text-center text-sm">
+            <p>&copy; 2024 Bukagod. All rights reserved.</p>
+          </div>
         </div>
       </footer>
     </div>
